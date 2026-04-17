@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Card Show Scavenger Hunt Builder</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}" />
+    <script defer src="https://cdn.jsdelivr.net/npm/interactjs/dist/interact.min.js"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/sortablejs@1.15.3/Sortable.min.js"></script>
+    <script defer src="{{ url_for('static', filename='js/app.js') }}"></script>
+  </head>
+  <body>
+    <header class="topbar no-print">
+      <h1>Scavenger Hunt Builder</h1>
+      <button id="printBtn" class="btn primary">Print / Export PDF</button>
+    </header>
+
+    <main class="app-shell">
+      <aside class="sidebar no-print">
+        <section class="panel">
+          <h2>Show Settings</h2>
+          <label>Show Name <input id="showName" type="text" placeholder="Freedom Card Expo" /></label>
+          <label>Show Date <input id="showDate" type="date" /></label>
+          <label>Scavenger Hunt Title <input id="huntTitle" type="text" placeholder="Vendor Scavenger Challenge" /></label>
+          <label>Show Logo <input id="showLogoUpload" type="file" accept="image/*" /></label>
+          <label>Sponsor Logos <input id="sponsorUpload" type="file" accept="image/*" multiple /></label>
+          <label>Prize Claim Area Text
+            <textarea id="prizeText" rows="3" placeholder="Turn in your completed sheet at the main desk to claim a prize."></textarea>
+          </label>
+          <label>Rules / Instructions (back page)
+            <textarea id="rulesText" rows="5" placeholder="1) Visit each vendor...&#10;2) Check off each booth...&#10;3) Return completed sheet..."></textarea>
+          </label>
+        </section>
+
+        <section class="panel">
+          <h2>Map</h2>
+          <label>Floor Map Image <input id="mapUpload" type="file" accept="image/*" /></label>
+          <label>Map Zoom <input id="mapZoom" type="range" min="50" max="200" value="100" /></label>
+          <div class="map-control-buttons">
+            <button id="fitMapBtn" class="btn" type="button">Fit to View</button>
+            <button id="resetMapBtn" class="btn" type="button">Reset Position</button>
+          </div>
+          <label class="toggle-inline">Snap Markers
+            <input id="snapToggle" type="checkbox" />
+          </label>
+        </section>
+
+        <section class="panel">
+          <h2>Vendors</h2>
+          <label>Upload Vendor Logos (Batch) <input id="vendorLogoBatch" type="file" accept="image/*" multiple /></label>
+          <p class="tiny-note">Tip: press Delete on selected marker, right-click marker, or use Delete in list menu.</p>
+          <form id="vendorForm" class="vendor-form">
+            <label>Company Name <input id="vendorName" required type="text" placeholder="Vendor name" /></label>
+            <label>Booth Number (Optional) <input id="vendorBooth" type="text" placeholder="B12" /></label>
+            <label>Logo (Optional) <input id="vendorLogoSingle" type="file" accept="image/*" /></label>
+            <label>Display Mode
+              <select id="vendorDisplay">
+                <option value="both">Logo + Name</option>
+                <option value="logo">Logo only</option>
+                <option value="name">Name only</option>
+              </select>
+            </label>
+            <button class="btn" type="submit">Add Vendor</button>
+          </form>
+          <ul id="vendorList" class="vendor-list"></ul>
+        </section>
+      </aside>
+
+      <section class="editor" id="editorView">
+        <article class="sheet page-front" id="pageFront">
+          <div class="hero-header">
+            <div class="show-branding center">
+              <img id="showLogoPreview" class="show-logo hidden" alt="Show logo" />
+              <div>
+                <h2 id="showNamePreview">Your Show Name</h2>
+                <p id="showDatePreview">Show Date</p>
+              </div>
+            </div>
+            <h3 id="huntTitlePreview">Scavenger Hunt Title</h3>
+          </div>
+
+          <div class="front-body">
+            <aside class="print-checklist-panel">
+              <h4>Vendor Checklist</h4>
+              <div id="printChecklist" class="print-checklist"></div>
+            </aside>
+
+            <section class="canvas-panel">
+              <div id="mapMode" class="mode mode-map">
+                <div id="mapViewport" class="map-viewport">
+                  <div id="mapContent" class="map-content">
+                    <img id="mapImage" class="map-image hidden" alt="Floor map" />
+                    <div id="markerLayer"></div>
+                  </div>
+                </div>
+              </div>
+
+              <div id="listMode" class="mode mode-list hidden">
+                <h4>Event Vendor List</h4>
+                <div id="listChecklist" class="list-checklist"></div>
+              </div>
+            </section>
+          </div>
+
+          <footer class="sheet-footer">
+            <div id="sponsorBar" class="sponsor-bar"></div>
+            <div class="prize-claim">
+              <strong>Prize Claim:</strong>
+              <span id="prizeTextPreview">Turn in your completed sheet to claim your prize.</span>
+            </div>
+          </footer>
+        </article>
+
+        <article class="sheet page-back" id="pageBack">
+          <h3>Rules & Instructions</h3>
+          <pre id="rulesPreview">Add rules and instructions in the left panel.</pre>
+        </article>
+      </section>
+    </main>
+  </body>
+</html>
