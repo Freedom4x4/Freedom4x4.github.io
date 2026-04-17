@@ -63,6 +63,15 @@ function sanitizeName(name) {
   return name.replace(/[<>&"']/g, '');
 }
 
+
+function escapeAttr(value) {
+  return String(value)
+    .replace(/&/g, '&amp;')
+    .replace(/"/g, '&quot;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;');
+}
+
 async function autoCropAndCleanLogo(file) {
   const dataUrl = await new Promise((resolve, reject) => {
     const reader = new FileReader();
@@ -269,15 +278,15 @@ function vendorListItem(vendor) {
     <div class="drag-handle" title="Reorder">☰</div>
     ${thumb}
     <div class="vendor-main">
-      <div class="vendor-title">${vendor.name}</div>
-      <div class="vendor-meta">${vendor.booth ? `Booth ${vendor.booth}` : 'No booth #'}</div>
+      <input class="vendor-edit" data-action="name" value="${escapeAttr(vendor.name)}" />
+      <input class="vendor-edit booth" data-action="booth" value="${escapeAttr(vendor.booth || '')}" placeholder="Booth #" />
     </div>
     <select data-action="displayMode">
       <option value="both" ${vendor.displayMode === 'both' ? 'selected' : ''}>both</option>
       <option value="logo" ${vendor.displayMode === 'logo' ? 'selected' : ''}>logo</option>
       <option value="name" ${vendor.displayMode === 'name' ? 'selected' : ''}>name</option>
     </select>
-    <button class="btn danger" data-action="delete" type="button">Delete</button>
+    <button class="btn danger" data-action="delete" type="button">✕</button>
   `;
 
   li.addEventListener('click', () => {
@@ -291,6 +300,18 @@ function vendorListItem(vendor) {
     if (confirm(`Delete ${vendor.name}?`)) {
       deleteVendor(vendor.id);
     }
+  });
+
+  li.querySelector('[data-action="name"]').addEventListener('input', (e) => {
+    vendor.name = sanitizeName(e.target.value);
+    renderMarkers();
+    renderChecklist();
+  });
+
+  li.querySelector('[data-action="booth"]').addEventListener('input', (e) => {
+    vendor.booth = sanitizeName(e.target.value);
+    renderMarkers();
+    renderChecklist();
   });
 
   li.querySelector('[data-action="displayMode"]').addEventListener('change', (e) => {
