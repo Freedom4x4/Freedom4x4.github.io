@@ -11,16 +11,14 @@
   </head>
   <body>
     <header class="topbar no-print">
-      <h1>Scavenger Hunt MVP Builder</h1>
-      <div class="topbar-actions">
-        <button id="printBtn" class="btn primary">Print / Export PDF</button>
-      </div>
+      <h1>Scavenger Hunt Builder</h1>
+      <button id="printBtn" class="btn primary">Print / Export PDF</button>
     </header>
 
     <main class="app-shell">
       <aside class="sidebar no-print">
         <section class="panel">
-          <h2>Event Metadata</h2>
+          <h2>Show Settings</h2>
           <label>Show Name <input id="showName" type="text" placeholder="Freedom Card Expo" /></label>
           <label>Show Date <input id="showDate" type="date" /></label>
           <label>Scavenger Hunt Title <input id="huntTitle" type="text" placeholder="Vendor Scavenger Challenge" /></label>
@@ -32,20 +30,26 @@
           <label>Rules / Instructions (back page)
             <textarea id="rulesText" rows="5" placeholder="1) Visit each vendor...&#10;2) Check off each booth...&#10;3) Return completed sheet..."></textarea>
           </label>
-          <div class="row">
-            <label class="toggle-inline">Snap Markers
-              <input id="snapToggle" type="checkbox" />
-            </label>
-          </div>
         </section>
 
         <section class="panel">
-          <h2>Map & Vendor Assets</h2>
+          <h2>Map</h2>
           <label>Floor Map Image <input id="mapUpload" type="file" accept="image/*" /></label>
-          <label>Upload Vendor Logos (Batch) <input id="vendorLogoBatch" type="file" accept="image/*" multiple /></label>
+          <label>Map Zoom <input id="mapZoom" type="range" min="50" max="200" value="100" /></label>
+          <div class="map-control-buttons">
+            <button id="fitMapBtn" class="btn" type="button">Fit to View</button>
+            <button id="resetMapBtn" class="btn" type="button">Reset Position</button>
+          </div>
+          <label class="toggle-inline">Snap Markers
+            <input id="snapToggle" type="checkbox" />
+          </label>
+        </section>
 
+        <section class="panel">
+          <h2>Vendors</h2>
+          <label>Upload Vendor Logos (Batch) <input id="vendorLogoBatch" type="file" accept="image/*" multiple /></label>
+          <p class="tiny-note">Tip: press Delete on selected marker, right-click marker, or use Delete in list menu.</p>
           <form id="vendorForm" class="vendor-form">
-            <h3>Add Vendor</h3>
             <label>Company Name <input id="vendorName" required type="text" placeholder="Vendor name" /></label>
             <label>Booth Number (Optional) <input id="vendorBooth" type="text" placeholder="B12" /></label>
             <label>Logo (Optional) <input id="vendorLogoSingle" type="file" accept="image/*" /></label>
@@ -58,18 +62,14 @@
             </label>
             <button class="btn" type="submit">Add Vendor</button>
           </form>
-        </section>
-
-        <section class="panel">
-          <h2>Vendor Order (Print + Checklist)</h2>
           <ul id="vendorList" class="vendor-list"></ul>
         </section>
       </aside>
 
       <section class="editor" id="editorView">
         <article class="sheet page-front" id="pageFront">
-          <div class="sheet-header">
-            <div class="show-branding">
+          <div class="hero-header">
+            <div class="show-branding center">
               <img id="showLogoPreview" class="show-logo hidden" alt="Show logo" />
               <div>
                 <h2 id="showNamePreview">Your Show Name</h2>
@@ -79,16 +79,27 @@
             <h3 id="huntTitlePreview">Scavenger Hunt Title</h3>
           </div>
 
-          <div id="mapMode" class="mode mode-map">
-            <div id="mapCanvas" class="map-canvas">
-              <img id="mapImage" class="map-image hidden" alt="Floor map" />
-              <div id="markerLayer"></div>
-            </div>
-          </div>
+          <div class="front-body">
+            <aside class="print-checklist-panel">
+              <h4>Vendor Checklist</h4>
+              <div id="printChecklist" class="print-checklist"></div>
+            </aside>
 
-          <div id="listMode" class="mode mode-list hidden">
-            <h4>Vendor Checklist</h4>
-            <div id="listChecklist" class="list-checklist"></div>
+            <section class="canvas-panel">
+              <div id="mapMode" class="mode mode-map">
+                <div id="mapViewport" class="map-viewport">
+                  <div id="mapContent" class="map-content">
+                    <img id="mapImage" class="map-image hidden" alt="Floor map" />
+                    <div id="markerLayer"></div>
+                  </div>
+                </div>
+              </div>
+
+              <div id="listMode" class="mode mode-list hidden">
+                <h4>Event Vendor List</h4>
+                <div id="listChecklist" class="list-checklist"></div>
+              </div>
+            </section>
           </div>
 
           <footer class="sheet-footer">
